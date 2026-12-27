@@ -76,7 +76,59 @@ class ModelTrainer:
                 "CatBoosting Classifier": CatBoostRegressor(verbose=False)
             }
 
-            model_report:dict=evaluate_models(X_train=X_train,y_train=y_train,X_test=X_test,y_test=y_test,models=models)
+            # Define hyperparameter grids
+
+            params = {
+
+                "Linear Regression": {
+                    "fit_intercept": [True, False]
+                },
+
+                "Decision Tree": {
+                    "criterion": ["squared_error", "friedman_mse"],
+                    "max_depth": [None, 5, 10, 15],
+                    "min_samples_split": [2, 5, 10]
+                },
+
+                "Random Forest": {
+                    "n_estimators": [50, 100, 200],
+                    "max_depth": [None, 5, 10],
+                    "min_samples_split": [2, 5],
+                    "min_samples_leaf": [1, 2]
+                },
+
+                "Gradient Boosting": {
+                    "n_estimators": [50, 100, 200],
+                    "learning_rate": [0.01, 0.05, 0.1],
+                    "max_depth": [2, 3, 5]
+                },
+
+                "AdaBoost": {
+                    "n_estimators": [50, 100, 200],
+                    "learning_rate": [0.01, 0.1, 1.0]
+                },
+
+                "XGBRegressor": {
+                    "n_estimators": [50, 100, 200],
+                    "max_depth": [3, 5, 7],
+                    "learning_rate": [0.01, 0.05, 0.1]
+                },
+
+                "K Neighbors": {
+                    "n_neighbors": [3, 5, 7, 9],
+                    "weights": ["uniform", "distance"],
+                    "p": [1, 2]
+                },
+
+                "CatBoosting Regressor": {
+                    "iterations": [100, 200],
+                    "depth": [4, 6, 8],
+                    "learning_rate": [0.01, 0.05, 0.1]
+                }
+            }
+
+
+            model_report:dict=evaluate_models(X_train=X_train,y_train=y_train,X_test=X_test,y_test=y_test,models=models,param=params)
 
             ## To get best model score from dict
             best_model_score = max(sorted(model_report.values()))
